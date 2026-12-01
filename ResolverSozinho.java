@@ -9,6 +9,7 @@ public class ResolverSozinho {
     public static int[] jogadas = new int[500];
     public static int totalJogadas = 0;
 
+    //calcula a distancia de cadapeça do tabuleiro até a posição correta (distancia de manhattan)
     public static int manhattan(int[][] tab) {
         int tamanho = tab.length;
         int soma = 0;
@@ -16,15 +17,16 @@ public class ResolverSozinho {
             for (int j = 0; j < tamanho; j++) {
                 int valor = tab[i][j];
                 if (valor != 0) {
-                    int linhaCerta  = (valor - 1) / tamanho;
-                    int colunaCerta = (valor - 1) % tamanho;
-                    soma += Math.abs(i - linhaCerta) + Math.abs(j - colunaCerta);
+                    int linhaCerta  = (valor - 1) / tamanho;// divisao (/) = quantas linhas completas passaram = a linha
+                    int colunaCerta = (valor - 1) % tamanho;// resto (%) = quantas posições sobraram na linha = a coluna
+                    soma += Math.abs(i - linhaCerta) + Math.abs(j - colunaCerta);//calcula a distancia de manhattan e soma
                 }
             }
         }
         return soma;
     }
 
+    //devolve um novo tabuleiro com o espaço vazio movido na direção d (0 = cima, 1 = baixo, 2 = esquerda, 3 = direita)
     public static int[][] mover(int[][] tab, int d) {
         int tamanho = tab.length;
 
@@ -39,6 +41,7 @@ public class ResolverSozinho {
             }
         }
 
+        //calcula para onde o vazio vai se moveer
         int novaLinha  = linhaVazia  + dLinha[d];
         int novaColuna = colunaVazia + dColuna[d];
 
@@ -46,6 +49,8 @@ public class ResolverSozinho {
             return null;
         }
 
+
+        //faz uma copia do tabuleiro para buscar o caminho correto sem alterar o tabuleiro original
         int[][] novo = new int[tamanho][tamanho];
         for (int i = 0; i < tamanho; i++) {
             for (int j = 0; j < tamanho; j++) {
@@ -58,9 +63,11 @@ public class ResolverSozinho {
         return novo;
     }
 
+    //busca recursiva para encontrar a solução do tabuleiro
+    //Os parâmetros são: tab: o tabuleiro atual / feitas: quantas jogadas já foram feitas para chegar aqui. / limite: máximo de jogadas permitido nesta rodada. / ultima: a última direção usada (-1 se ainda não houve jogada).
     public static boolean buscar(int[][] tab, int feitas, int limite, int ultima) {
 
-        int falta = manhattan(tab);
+        int falta = manhattan(tab);//estima quantas jogadas ainda faltam para resolver o tabuleiro
 
         if (falta == 0) {
             totalJogadas = feitas;
@@ -69,18 +76,20 @@ public class ResolverSozinho {
         if (feitas + falta > limite) {
             return false;
         }
+
+        //testa todas as direções possíveis
         for (int d = 0; d < 4; d++) {
 
             if (ultima != -1 && d == oposto[ultima]) {
                 continue;
             }
 
-            int[][] novo = mover(tab, d);
+            int[][] novo = mover(tab, d);//gera um novo tabuleiro e so continua a busca se o movimento for válido
 
             if (novo != null) {
                 jogadas[feitas] = d;  
 
-                if (buscar(novo, feitas + 1, limite, d)) {
+                if (buscar(novo, feitas + 1, limite, d)) {//chama a si mesma com o novo tabuleiro, uma jogada a mais feita e o d como ultima direção usada
                     return true;
                 }
             }
@@ -88,9 +97,11 @@ public class ResolverSozinho {
 
         return false;
     }
-
+    
     public static void resolver(int[][] tab) {
-        int limite = manhattan(tab);
+        int limite = manhattan(tab);//primeiro limite é a menor quantidade de jogadas que faltam para resolver o tabuleiro, segundo a heurística de manhattan
+
+        //se n achou a solução com o limite atual, aumenta o limite e tenta novamente até achar a solução
         while (buscar(tab, 0, limite, -1) == false) {
             limite++;
         }
