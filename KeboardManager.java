@@ -65,7 +65,8 @@ public class KeboardManager{
                 }
             }
         }
-
+    
+        //copias da posição vazia para poder mover a peça
         int linhaAtual = linhaVazia;
         int colunaAtual = colunaVazia;
 
@@ -77,31 +78,32 @@ public class KeboardManager{
         switch (tecla) {
             case 'w':
             case 'W':
-                linhaAtual++;
+                linhaAtual++;//peca abaixo do vazio sobe para a posição vazia
                 break;
             case 's':
             case 'S':
-                linhaAtual--;
+                linhaAtual--;//peca acima do vazio desce para a posição vazia
                 break;
             case 'a':
             case 'A':
-                colunaAtual++;
+                colunaAtual++;//peca a direita do vazio vai para a posição vazia
                 break;
             case 'd':
             case 'D':
-                colunaAtual--;
+                colunaAtual--;//peca a esquerda do vazio vai para a posição vazia
                 break;
             case 27:
                 TabuleiroManager.SalvarJogo(tabuleiro);
                 break;  
         }
 
+        //verifica se a tecla precionada é valida e verifica se o movimento é possivel, se sim, move a peça para a posição vazia e atualiza o tabuleiro
         if((linhaAtual != linhaVazia || colunaAtual != colunaVazia) && 
             linhaAtual >= 0 && linhaAtual < tabuleiro.length &&
             colunaAtual >= 0 && colunaAtual < tabuleiro[0].length){
 
-            tabuleiro[linhaVazia][colunaVazia] = tabuleiro[linhaAtual][colunaAtual];
-            tabuleiro[linhaAtual][colunaAtual] = 0;
+            tabuleiro[linhaVazia][colunaVazia] = tabuleiro[linhaAtual][colunaAtual];//copia a peca vizinha para a posição vazia
+            tabuleiro[linhaAtual][colunaAtual] = 0;//atualiza a posição da peça vizinha para a posição vazia
             movimentos++;
         } 
 
