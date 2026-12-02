@@ -45,7 +45,7 @@ public class Menu {
         }
     }
 
-
+    // Função para imprimir o menu com a opção selecionada destacada
     public static void atualizarMenu(int opcaoSelecionada, String[] opcoes, String tituloMenu) {
 
         SoundManager.tocarSom("Sons/menu.wav", false);
@@ -62,6 +62,8 @@ public class Menu {
         System.out.println("\t\t\t");
         System.out.println("\t\t\t  "+tituloMenu+"    ");
         System.out.println("\t\t\t");
+
+        //percorre as opções do menu e imprime cada uma, destacando a opção selecionada 
         for (int i = 0; i < opcoes.length; i++) {
             if (i == opcaoSelecionada) {
                 System.out.print("\t\t\t[               ] ");
@@ -80,18 +82,20 @@ public class Menu {
 
     public static int escolherOpcao(String[] opcoes, String tituloMenu){
 
-        int opcaoSelecionada = 0;
+        int opcaoSelecionada = 0;//Guarda o índice da opção destacada. Começa em 0, a primeira opção. Essa variável é o "cursor" do menu.
 
-        atualizarMenu(  opcaoSelecionada, opcoes, tituloMenu);
+        atualizarMenu(  opcaoSelecionada, opcoes, tituloMenu);//Desenha o menu pela primeira vez, com a primeira opção destacada. Sem isso, a tela ficaria vazia até o jogador apertar uma tecla.
         
-        while (true) {            
+        while (true) {     
+            //Verifica se o jogador pressionou alguma tecla. Se sim, lê a tecla e atualiza a opção selecionada de acordo com a tecla pressionada.       
             if ( pressionouTecla()) {
                 int teclaPressionada = KeboardManager.obtemTeclaPressionada();     
                 
                 switch (teclaPressionada) {
                     case 'w':
                     case 'W':
-                        opcaoSelecionada--;
+                        opcaoSelecionada--;//Move o cursor para cima, diminuindo o índice da opção selecionada
+                        //Se o cursor sair do menu, volta para a última opção
                         if (opcaoSelecionada < 0) {
                             opcaoSelecionada = opcoes.length - 1;
                         }
@@ -100,16 +104,17 @@ public class Menu {
 
                     case 's':
                     case 'S':
-                        opcaoSelecionada++;
+                        opcaoSelecionada++;//Move o cursor para baixo, aumentando o índice da opção selecionada
+                        //Se o cursor sair do menu, volta para a primeira opção
                         if (opcaoSelecionada >= opcoes.length) {
                             opcaoSelecionada = 0;
                         }
                         atualizarMenu(opcaoSelecionada, opcoes, tituloMenu);
                         break;
 
-                    case 13: 
+                    case 13: // Enter
                         return opcaoSelecionada;
-                    case 27: 
+                    case 27: // ESC
                         return -1; 
                 }
                 
