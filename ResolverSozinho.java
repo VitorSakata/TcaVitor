@@ -172,7 +172,6 @@ public class ResolverSozinho {
             }
         }
 
-        System.out.println("Resolvido em " + totalJogadas + " jogadas!");
     }
 }
 
