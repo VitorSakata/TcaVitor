@@ -160,6 +160,8 @@ public class ResolverSozinho {
             } catch (InterruptedException e) {
             }
         }
+
+        System.out.println("Resolvido em " + totalJogadas + " jogadas!");
     }
 }
 
