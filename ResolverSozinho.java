@@ -98,31 +98,34 @@ public class ResolverSozinho {
 
     public static void imprimir(int[][] mat) {
         int tamanho = mat.length;
-        int largura = 6;
 
         Menu.mudarCor(Menu.AMARELO);
-        TabuleiroManager.imprimirLinhaSeparadora(tamanho, largura, "╔", "╦", "╗");
+        TabuleiroManager.imprimirLinhaSeparadora(tamanho, 6, "╔", "╦", "╗");
 
         for (int i = 0; i < tamanho; i++) {
             System.out.print("\t\t║");
             for (int j = 0; j < tamanho; j++) {
                 Menu.mudarCor(Menu.COR_PADRAO);
+
                 if (mat[i][j] == 0) {
-                    System.out.print(" ".repeat(largura));
+                    System.out.print(" ".repeat(6));
+
                 } else {
-                    System.out.printf("%" + (largura - 1) + "d ", mat[i][j]);
+
+                    System.out.printf("%" + (6 - 1) + "d ", mat[i][j]);
                 }
+                
                 Menu.mudarCor(Menu.AMARELO);
                 System.out.print("║");
             }
             System.out.println();
 
             if (i < tamanho - 1) {
-                TabuleiroManager.imprimirLinhaSeparadora(tamanho, largura, "╠", "╬", "╣");
+                TabuleiroManager.imprimirLinhaSeparadora(tamanho, 6, "╠", "╬", "╣");
             }
         }
 
-        TabuleiroManager.imprimirLinhaSeparadora(tamanho, largura, "╚", "╩", "╝");
+        TabuleiroManager.imprimirLinhaSeparadora(tamanho, 6, "╚", "╩", "╝");
         Menu.mudarCor(Menu.COR_PADRAO);
     }
 
@@ -136,7 +139,6 @@ public class ResolverSozinho {
         resolver(tabuleiro);
 
         if (totalJogadas == 0) {
-            System.out.println("O tabuleiro já está resolvido!");
             return;
         }
 
@@ -158,8 +160,6 @@ public class ResolverSozinho {
             } catch (InterruptedException e) {
             }
         }
-
-        System.out.println("Resolvido em " + totalJogadas + " jogadas!");
     }
 }
 

@@ -41,7 +41,6 @@ public class TabuleiroManager {
         int linhas, colunas;
         linhas = mat.length;
         colunas = mat[0].length;
-        int largura = 6;
         
         double tempoRecorde = Recordes.carregarRecordeTempo();
         int movimentosRecorde = Recordes.carregarRecordeMovimentos();
@@ -59,11 +58,9 @@ public class TabuleiroManager {
         System.out.printf("\t\tTempo: %.1fs\t Tempo recorde: %.1f\n\n", segundosPassados(), tempoRecorde);
         Menu.mudarCor(Menu.COR_PADRAO); 
         System.out.printf("\n");
-
-        largura = 6;
         //coloca a parte de cima do tabuleiro
         Menu.mudarCor(Menu.AMARELO);
-        imprimirLinhaSeparadora(colunas, largura, "╔", "╦", "╗");
+        imprimirLinhaSeparadora(colunas, 6, "╔", "╦", "╗");
         Menu.mudarCor(Menu.AMARELO);
 
         //percorre as linhas da matriz, e para cada linha percorre as colunas, imprimindo o valor da posição atual;
@@ -74,10 +71,10 @@ public class TabuleiroManager {
             for(int j = 0; j < colunas; j++){
 
                 if(mat[i][j] == 0){
-                    System.out.print(" ".repeat(largura));
+                    System.out.print(" ".repeat(6));
                     
                 }else{
-                    System.out.printf("%" + (largura - 1) + "d ", mat[i][j]);
+                    System.out.printf("%" + (6 - 1) + "d ", mat[i][j]);
                     
                 }
                 Menu.mudarCor(Menu.AMARELO);
@@ -88,7 +85,7 @@ public class TabuleiroManager {
 
             if(i < linhas - 1){
                 Menu.mudarCor(Menu.AMARELO);
-                imprimirLinhaSeparadora(colunas, largura, "╠", "╬", "╣");
+                imprimirLinhaSeparadora(colunas, 6, "╠", "╬", "╣");
                 Menu.mudarCor(Menu.COR_PADRAO);
             }
 
@@ -96,7 +93,7 @@ public class TabuleiroManager {
 
         //coloca a parte de baixo do tabuleiro
         Menu.mudarCor(Menu.AMARELO);
-        imprimirLinhaSeparadora(colunas, largura, "╚", "╩", "╝");
+        imprimirLinhaSeparadora(colunas, 6, "╚", "╩", "╝");
         Menu.mudarCor(Menu.COR_PADRAO);
         System.out.println("\n\t\tW A S D: mova as peças adjacentes ao vazio ");
         System.out.println("\t\tESC:  Sair do jogo");
