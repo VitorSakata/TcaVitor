@@ -160,7 +160,7 @@ public class TabuleiroManager {
         while (verificarVitoria(tabuleiro) == false && KeboardManager.voltarAoMenu == false) {
             tabuleiro = KeboardManager.MoverPeca(tabuleiro);
         }
-    }
+    } 
 
     public static void carregarJogo(){
 
@@ -210,8 +210,7 @@ public class TabuleiroManager {
         int[][] tabuleiro = new int[tamanho][tamanho];
 
         for(int i = 0; i < tamanho; i++){
-            String[] numeros = linhas[i + 2].trim().split(" ");//o número de linhas restantes é o tamanho. Num 3x3, linhas.length é 5, e 5 - 2 = 3.
-                                                               //Para i = 0, pega linhas[2], a primeira linha do tabuleiro.
+            String[] numeros = linhas[i + 2].trim().split(" ");//Para i = 0, pega linhas[2], a primeira linha do tabuleiro.
 
             for(int j = 0; j < tamanho; j++){
                 tabuleiro[i][j] = Integer.parseInt(numeros[j]);//converte o texto numeros[j] em int e guarda na posição (i, j).
@@ -242,7 +241,7 @@ public class TabuleiroManager {
         SoundManager.tocarSom("Sons/esc.wav", true);
         KeboardManager.voltarAoMenu = true;   
 
-        return ;
+        return;
     }
 
     public static void VerificarRecorde(int[][] tabuleiro){

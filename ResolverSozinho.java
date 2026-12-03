@@ -1,6 +1,5 @@
 public class ResolverSozinho {
 
-
     public static int[] dLinha  = {-1, 1, 0, 0};
     public static int[] dColuna = {0, 0, -1, 1};
     public static int[] oposto  = {1, 0, 3, 2}; 
