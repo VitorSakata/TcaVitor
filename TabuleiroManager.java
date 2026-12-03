@@ -241,7 +241,6 @@ public class TabuleiroManager {
         SoundManager.tocarSom("Sons/esc.wav", true);
         KeboardManager.voltarAoMenu = true;   
 
-        return;
     }
 
     public static void VerificarRecorde(int[][] tabuleiro){
