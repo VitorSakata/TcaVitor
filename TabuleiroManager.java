@@ -270,7 +270,7 @@ public class TabuleiroManager {
 
             if(Menu.embaralhamentos == 300 && Menu.tamanho == 5){
                 System.out.println(AsciiArt.msgVitoria2);
-                SoundManager.tocarSom("Sons/vitoria.wav", true);
+                SoundManager.tocarSom("Sons/secretFinal.wav", true);
             }else{
                 Menu.mudarCor(Menu.AMARELO);
                 System.out.println(AsciiArt.msgVitoria1);
